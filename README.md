@@ -401,7 +401,7 @@ class PositionHint:
 -   `dec_deg` must be in the range `[-90.0, 90.0]`.
 -   `radius` must be larger than or equal to zero.
 
-All values are in degrees and must use the same frame of reference as the index files. Astrometry.net index files use J2000 FK5 (https://docs.astropy.org/en/stable/api/astropy.coordinates.FK5.html). ICRS and FK5 differ by less than 0.1 arcsec (https://www.iers.org/IERS/EN/Science/ICRS/ICRS.html).
+All values are in degrees and must use the same frame of reference as the index files. All of the standard index files distributed by/with Astrometry.net (4100-, 4200-, 5000-, 5200-, 6000, and 6100-series) use ICRS (https://docs.astropy.org/en/stable/api/astropy.coordinates.ICRS.html), which differs from J2000 FK5 (https://docs.astropy.org/en/stable/api/astropy.coordinates.FK5.html) by less than 0.1 arcsec (https://www.iers.org/IERS/EN/Science/ICRS/ICRS.html).
 
 ## Action
 
@@ -533,8 +533,8 @@ class Match:
 ```
 
 -   `logodds`: Log-odds (https://en.wikipedia.org/wiki/Logit) of the match.
--   `center_ra_deg`: Right ascension of the stars bounding box's center, in degrees and in the frame of reference of the index (J200 FK5 for Astrometry.net series).
--   `center_dec_deg`: Declination of the stars bounding box's center in degrees and in the frame of reference of the index (J200 FK5 for Astrometry.net series).
+-   `center_ra_deg`: Right ascension of the stars bounding box's center, in degrees and in the frame of reference of the index (ICRS for Astrometry.net series).
+-   `center_dec_deg`: Declination of the stars bounding box's center in degrees and in the frame of reference of the index (ICRS for Astrometry.net series).
 -   `scale_arcsec_per_pixel`: Pixel scale in arcsec per pixel.
 -   `index_path`: File system path of the index file used for this match.
 -   `stars`: List of visible index stars. This list is almost certainly going to differ from the input stars list.
@@ -553,7 +553,7 @@ class Star:
     metadata: dict[str, typing.Any]
 ```
 
-`ra_deg` and `dec_deg` are in degrees and use the same frame of reference as the index files. Astrometry.net index files use J2000 FK5 (https://docs.astropy.org/en/stable/api/astropy.coordinates.FK5.html). ICRS and FK5 differ by less than 0.1 arcsec (https://www.iers.org/IERS/EN/Science/ICRS/ICRS.html).
+`ra_deg` and `dec_deg` are in degrees and use the same frame of reference as the index files. Astrometry.net index files use ICRS (https://docs.astropy.org/en/stable/api/astropy.coordinates.ICRS.html). ICRS and J2000 FK5 differ by less than 0.1 arcsec (https://www.iers.org/IERS/EN/Science/ICRS/ICRS.html).
 
 The contents of `metadata` depend on the data available in index files. See [Series](#series) for details.
 
