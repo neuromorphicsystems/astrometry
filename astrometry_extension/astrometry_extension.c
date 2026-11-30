@@ -644,7 +644,20 @@ static PyObject* astrometry_extension_solver_solve(PyObject* self, PyObject* arg
             }
             PyObject* wcs_fields = PyDict_New();
             add_wcs_field(wcs_fields, "WCSAXES", PyLong_FromLong(2), "Number of coordinate axes");
-            add_wcs_field(wcs_fields, "EQUINOX", PyFloat_FromDouble(2000.0), "Equatorial coordinates definition (yr)");
+            // Astrometry.net's index files (based on Tycho-2, 2MASS, Gaia DR2, and GALEX) use ICRS.
+            switch (match->index->indexid / 100) {
+                case 41:
+                case 42:
+                case 50:
+                case 52:
+                case 60:
+                case 61:
+                    add_wcs_field(wcs_fields, "RADESYS", PyUnicode_FromString("ICRS"), "Equatorial reference frame");
+                    break;
+                default:
+                    add_wcs_field(wcs_fields, "EQUINOX", PyFloat_FromDouble(2000.0), "Equatorial coordinates definition (yr)");
+                    break;
+            }
             add_wcs_field(wcs_fields, "LONPOLE", PyFloat_FromDouble(180.0), "Native longitude of celestial pole (deg)");
             add_wcs_field(wcs_fields, "LATPOLE", PyFloat_FromDouble(0.0), "Native latitude of celestial pole (deg)");
             if (match->sip != NULL && sip_order > 0) {
